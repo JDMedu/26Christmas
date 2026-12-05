@@ -264,7 +264,7 @@ body.quake .screen{animation:quake .5s linear}
 
 <!-- 2. 트리 -->
 <main id="s-tree" class="screen" hidden>
-  <div class="tbar"><h2>🎄 우리들의 트리</h2><span class="count" id="count"></span></div>
+  <div class="tbar"><h2>🎄 우리들의 동민트리</h2><span class="count" id="count"></span></div>
   <div class="tree" id="tree" role="list" aria-label="트리에 달린 오너먼트"></div>
   <div class="pager"><button id="prev" aria-label="이전 페이지">‹</button><span id="pageNo" aria-live="polite"></span><button id="next" aria-label="다음 페이지">›</button></div>
   <div class="tree-actions">
@@ -348,7 +348,23 @@ body.quake .screen{animation:quake .5s linear}
   <h3 id="dlgName"></h3>
   <p id="dlgMsg"></p>
   <div id="dlgExtra"></div>
+  <button class="btn gold" id="editOpen" type="button" hidden style="margin-bottom:8px">✏️ 내 문구 수정하기</button>
   <form method="dialog"><button class="btn">닫기</button></form>
+</dialog>
+
+<dialog id="editDlg" aria-labelledby="editTitle">
+  <h3 id="editTitle">내 문구 수정하기</h3>
+  <form id="editForm" class="card" style="box-shadow:none;padding:0;text-align:left" novalidate>
+    <label for="eNick">닉네임</label>
+    <input id="eNick" maxlength="8" autocomplete="off" aria-describedby="eNickCnt">
+    <div class="hint"><span>2~8자</span><span id="eNickCnt"></span></div>
+    <label for="eMsg">크리스마스 메시지</label>
+    <textarea id="eMsg" maxlength="150" aria-describedby="eMsgCnt"></textarea>
+    <div class="hint"><span>10자 이상</span><span id="eMsgCnt"></span></div>
+    <div id="editErr" class="err" role="alert" style="color:#c42c32"></div>
+    <button class="btn gold" id="editSave" type="submit">저장하기</button>
+    <button class="btn ghost" id="editCancel" type="button" style="margin-top:8px;color:#555;background:#eee">취소</button>
+  </form>
 </dialog>
 
 <script>
@@ -405,6 +421,10 @@ function mockApi(b) {
     if (b.action === 'list') return ok({ ok: true, items: mock.items, open: true });
     if (!/^\d{4,5}$/.test(String(b.id))) return ok({ ok: false, error: '출결번호는 숫자 4자리예요.' });
     if (b.action === 'check') return ok(mock.used[b.id] ? { ok: true, used: true, ...mock.used[b.id] } : { ok: true, used: false, open: true });
+    if (b.action === 'edit') {
+      const u = mock.used[b.id]; if (!u) return ok({ ok: false, error: '아직 참여 기록이 없어요.' });
+      Object.assign(u.mine, { n: b.nick, m: b.msg }); return ok({ ok: true, mine: u.mine });
+    }
     if (b.action === 'submit') {
       const t = q.get('tier') || mock.tierOf();
       const mine = { i: mock.items.length, n: b.nick, m: b.msg, o: mock.pick(mock.keys[t]), t };
@@ -502,6 +522,7 @@ function openMsg(it, withPrize) {
   $('dlgName').textContent = it.n;
   $('dlgMsg').textContent = it.m;
   $('dlgExtra').textContent = '';
+  $('editOpen').hidden = !(withPrize && state.id);
   if (withPrize) {
     const p = document.createElement('p');
     p.style.textAlign = 'center';
@@ -510,6 +531,37 @@ function openMsg(it, withPrize) {
   }
   $('dlg').showModal();
 }
+
+// ───────── 내 문구 수정 (내 출결번호로 쓴 글만, 서버가 다시 확인) ─────────
+function validateEdit() {
+  const n = $('eNick').value.trim().length, m = $('eMsg').value.trim().length;
+  $('eNickCnt').textContent = n + '/8'; $('eMsgCnt').textContent = m + '/150';
+  $('eNickCnt').className = n >= 2 ? 'ok' : ''; $('eMsgCnt').className = m >= 10 ? 'ok' : '';
+  $('editSave').disabled = !(n >= 2 && n <= 8 && m >= 10 && m <= 150);
+}
+['eNick', 'eMsg'].forEach(id => $(id).addEventListener('input', () => { $('editErr').textContent = ''; $(id).removeAttribute('aria-invalid'); validateEdit(); }));
+$('editOpen').onclick = () => {
+  $('dlg').close();
+  $('eNick').value = state.mine.n; $('eMsg').value = state.mine.m; $('editErr').textContent = '';
+  validateEdit();
+  $('editDlg').showModal();
+};
+$('editCancel').onclick = () => $('editDlg').close();
+$('editForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('editSave').disabled) return;
+  $('editSave').disabled = true; $('editSave').textContent = '저장 중…';
+  const nick = $('eNick').value.trim(), msg = $('eMsg').value.trim();
+  const r = await safeApi({ action: 'edit', id: state.id, nick, msg }, $('editErr'));
+  $('editSave').textContent = '저장하기';
+  validateEdit();
+  if (!r.ok) { if (r.field) { const f = r.field === 'nick' ? 'eNick' : 'eMsg'; $(f).setAttribute('aria-invalid', 'true'); $(f).focus(); } return; }
+  state.mine = r.mine || { ...state.mine, n: nick, m: msg };
+  const it = state.items.find(x => x.i === state.mine.i); if (it) { it.n = state.mine.n; it.m = state.mine.m; }
+  $('editDlg').close();
+  renderTree();
+  openMsg(state.mine, true);
+});
 
 // ───────── 3. 글쓰기 ─────────
 function validateWrite() {
