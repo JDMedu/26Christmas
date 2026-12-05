@@ -294,7 +294,7 @@ body.quake .screen{animation:quake .5s linear}
       </button>
     </div>
     <div class="layer">
-      <button class="cap" id="cap" type="button" hidden aria-label="캡슐 열기">
+      <button class="cap" id="cap" type="button" hidden tabindex="-1" aria-hidden="true">
         <img class="t" id="capT" alt=""><img class="b" id="capB" alt=""><span class="seam"></span>
       </button>
       <img class="burst" id="burst" src="img/g/burst.webp" alt="">
@@ -631,9 +631,9 @@ $('mach').onclick = async () => {
     await wait(1300); lines(null);
   }
   if (skipping) return;
-  cap.classList.add('idle');
-  $('gGuide').textContent = '캡슐을 톡! 눌러서 열어요';
-  cap.focus();
+  await wait(t === 's' ? 200 : 450);
+  if (skipping) return;
+  openCapsule(); // 자동으로 열림
 };
 
 $('cap').onclick = () => openCapsule();
