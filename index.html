@@ -335,7 +335,6 @@ body.quake .screen{animation:quake .5s linear}
 
 <dialog id="dlg" aria-labelledby="dlgName">
   <img id="dlgImg" alt="">
-  <div><span class="tier-tag" id="dlgTier"></span></div>
   <h3 id="dlgName"></h3>
   <p id="dlgMsg"></p>
   <div id="dlgExtra"></div>
@@ -346,7 +345,6 @@ body.quake .screen{animation:quake .5s linear}
 // ▼ Apps Script 웹앱 주소를 여기에 넣습니다. 비워 두면 미리보기(가짜 데이터) 모드로 동작합니다.
 const API_URL = 'https://script.google.com/macros/s/AKfycbye8-Em8iBqf1yJ6HA_comedb9hJ7kziD75KxmJRTafOJ62gy9D2s_9w7xPbxvlL9FD/exec';
 
-const TIER_NAME = { n: 'NORMAL', r: 'RARE ★', s: 'SUPER RARE ★★★' };
 const PER_PAGE = 20;
 // 트리 그림 안의 오너먼트 자리 (가로%, 세로%) — 위에서부터 1·2·3·4·5·5개
 const SLOTS = [[50,30],[41,39],[59,39],[35,48],[50,48.5],[65,48],[31,58],[44,58.5],[57,58.5],[70,58],
@@ -484,7 +482,6 @@ $('logout').onclick = () => { try { sessionStorage.removeItem('xmasId'); } catch
 
 function openMsg(it, withPrize) {
   $('dlgImg').src = imgSrc(it.o);
-  $('dlgTier').className = 'tier-tag ' + it.t; $('dlgTier').textContent = TIER_NAME[it.t];
   $('dlgName').textContent = it.n;
   $('dlgMsg').textContent = it.m;
   $('dlgExtra').textContent = '';
@@ -583,7 +580,6 @@ const GOLD = ['#ffcf4a', '#fff1a8', '#ffb300', '#ffffff', '#ffe07a'];
 const SILVER = ['#ffffff', '#dfe8f2', '#b9c6d8', '#cfe0ff'];
 const XMAS = ['#d6383d', '#1e7d3c', '#ffcf4a', '#ffffff'];
 const RAINBOW = ['#ff5f6d', '#ffc371', '#ffe66d', '#7cf29a', '#6dd5ff', '#b38cff', '#ffffff'];
-const TIER_STAMP = { n: ['NORMAL', 'n'], r: ['RARE!', 'r'], s: ['SUPER RARE!!', 'rainbow'] };
 
 // ───────── 4. 오너먼트 가챠 ─────────
 function startGacha() {
@@ -670,10 +666,7 @@ async function showOrnamentResult() {
   await wait(1250);
   lines(null); dim(false);
   if (t !== 's') edge(null);
-  const [txt, cls] = TIER_STAMP[t];
-  $('gStamp').style.top = '2%';
-  stamp($('gStamp'), txt, cls, 0);
-  $('gGuide').textContent = { n: '귀여운 오너먼트 획득!', r: '반짝반짝 레어 오너먼트!', s: '전설의 슈퍼레어!!' }[t];
+  $('gGuide').textContent = '트리에 달 오너먼트가 나왔어요!';
   $('gSkip').hidden = true;
   await wait(500);
   $('toGift').hidden = false;
