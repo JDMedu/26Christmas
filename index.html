@@ -89,101 +89,142 @@ dialog .btn{font-size:1.05rem;padding:12px}
 #s-write .btn{margin-top:16px}
 
 /* 가챠 공통 */
-.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;position:relative}
-.guide{font-family:"Jua",sans-serif;font-size:1.4rem;min-height:1.8em;margin:0}
-.result{display:flex;flex-direction:column;align-items:center;gap:8px}
-.result[hidden]{display:none}
-.result h2{margin:0;font-size:1.7rem}
-.result .big{width:200px;height:200px;position:relative}
-.result .big img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
-.next{width:100%;margin-top:auto}
+.theater{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:560px}
+.guide{font-family:"Jua",sans-serif;font-size:1.35rem;min-height:1.8em;margin:0;position:absolute;left:0;right:0;bottom:2%;pointer-events:none;z-index:5;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.skip{position:absolute;top:0;right:0;z-index:20;border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.16);color:#fff;font-size:.9rem}
+.next{width:100%;margin-top:12px;position:relative;z-index:6}
+.layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.layer>*{pointer-events:auto}
 
-/* 캡슐 머신 */
-.machine{position:relative;width:240px;height:330px}
-.dome{position:absolute;left:10px;top:0;width:220px;height:200px;border-radius:50% 50% 12px 12px/58% 58% 12px 12px;
-  background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.75) 0 7%,rgba(255,255,255,.15) 18%,rgba(180,220,255,.12) 60%,rgba(255,255,255,.25) 100%);
-  border:5px solid rgba(255,255,255,.55);overflow:hidden}
-.ball{position:absolute;width:44px;height:44px;border-radius:50%;box-shadow:inset -5px -6px 0 rgba(0,0,0,.15)}
-.ball::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,0,0,.18)}
-.machine.spin .ball{animation:jiggle .25s ease-in-out infinite alternate}
-@keyframes jiggle{to{transform:translate(4px,-10px) rotate(25deg)}}
-.body{position:absolute;left:0;top:190px;width:240px;height:140px;border-radius:16px 16px 26px 26px;background:linear-gradient(#e2474b,#a71f25);box-shadow:inset 0 -10px 0 rgba(0,0,0,.2),0 10px 24px rgba(0,0,0,.4)}
-.body::before{content:"MERRY X-MAS";position:absolute;top:10px;left:0;right:0;font-family:"Jua",sans-serif;color:var(--gold);letter-spacing:.1em}
-.chute{position:absolute;left:24px;bottom:18px;width:70px;height:54px;border-radius:10px;background:#5e0f13;box-shadow:inset 0 6px 8px rgba(0,0,0,.5)}
-.knob{position:absolute;right:26px;top:222px;width:86px;height:86px;border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#fff7d6,#ffcf4a 45%,#c48a00);box-shadow:0 5px 0 #8a5b00,0 0 0 6px rgba(255,255,255,.2)}
-.knob::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:16px;margin-left:-8px;border-radius:8px;background:#b07600}
-.knob.hint-glow{animation:glow 1.2s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 5px 0 #8a5b00,0 0 0 12px rgba(255,230,120,.45)}}
-.knob.turn{animation:turn 1.2s cubic-bezier(.4,0,.3,1) forwards}
-@keyframes turn{to{transform:rotate(720deg)}}
+/* 집중선 (만화식) */
+.lines{position:fixed;inset:-20%;pointer-events:none;z-index:1;opacity:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 2.2deg,rgba(255,255,255,.55) 2.2deg 3deg,transparent 3deg 5.5deg);
+  -webkit-mask:radial-gradient(circle,transparent 18%,#000 55%);mask:radial-gradient(circle,transparent 18%,#000 55%)}
+.lines.on{animation:lines .5s steps(4) infinite;opacity:1}
+.lines.gold{background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 2.2deg,rgba(255,214,90,.7) 2.2deg 3deg,transparent 3deg 5.5deg)}
+@keyframes lines{25%{transform:rotate(1.5deg)}50%{transform:rotate(-1deg)}75%{transform:rotate(.7deg)}}
+/* 화면 테두리 빛 */
+.edge{position:fixed;inset:0;pointer-events:none;z-index:57;opacity:0;transition:opacity .4s}
+.edge.gold{opacity:1;box-shadow:inset 0 0 40px 12px rgba(255,200,60,.85)}
+.edge.silver{opacity:1;box-shadow:inset 0 0 34px 8px rgba(220,232,255,.7)}
+.edge.rainbow{opacity:1;box-shadow:inset 0 0 44px 14px #ff6b8b;animation:edgeHue 1.2s linear infinite}
+@keyframes edgeHue{0%{box-shadow:inset 0 0 44px 14px #ff6b8b}25%{box-shadow:inset 0 0 44px 14px #ffd166}50%{box-shadow:inset 0 0 44px 14px #7cf29a}75%{box-shadow:inset 0 0 44px 14px #6dd5ff}100%{box-shadow:inset 0 0 44px 14px #ff6b8b}}
+
+/* 글자 도장 */
+.stamp{position:absolute;left:0;right:0;top:14%;z-index:12;font-family:"Jua",sans-serif;font-size:clamp(2.4rem,13vw,3.6rem);line-height:1.05;
+  color:#fff;-webkit-text-stroke:7px #3b1d00;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.35);pointer-events:none;opacity:0}
+.stamp.on{animation:slam .55s cubic-bezier(.2,1.8,.4,1) forwards}
+.stamp.out{animation:stampOut .3s ease-in forwards}
+.stamp.n{color:#bfe7ff;-webkit-text-stroke-color:#0d3b63}
+.stamp.r{color:#eef3ff;-webkit-text-stroke-color:#3b3f9c}
+.stamp.s,.stamp.gold{color:#ffd65a;-webkit-text-stroke-color:#5a2a00}
+.stamp.rainbow{color:#ffe66d;-webkit-text-stroke-color:#7a1fa2;text-shadow:0 0 18px #ff6bd6,0 6px 0 rgba(0,0,0,.35)}
+.stamp.rainbow.on{animation:slam .55s cubic-bezier(.2,1.8,.4,1) forwards,hue 1.2s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.stamp.red{color:#ff6b6b;-webkit-text-stroke-color:#4a0000}.stamp.green{color:#8ff0a4;-webkit-text-stroke-color:#0b3d1c}.stamp.white{color:#fff;-webkit-text-stroke-color:#0d3b63}
+@keyframes slam{0%{opacity:0;transform:scale(3) rotate(-10deg)}60%{opacity:1;transform:scale(.88) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+@keyframes stampOut{to{opacity:0;transform:scale(1.3)}}
+
+/* 캡슐 기계 */
+.mach{border:0;background:none;padding:0;position:relative;width:min(70vw,300px);z-index:3;transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .6s}
+.mach img{width:100%;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.mach.go{animation:wob .12s linear 7}
+@keyframes wob{25%{transform:rotate(-3deg) translateX(-3px)}75%{transform:rotate(3deg) translateX(3px)}}
+.mach.away{transform:translateY(-40vh) scale(.5);opacity:0}
+.mach .tapme{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:"Jua",sans-serif;background:var(--gold);color:#4a2a00;border-radius:999px;padding:6px 16px;white-space:nowrap;animation:bob 1.4s ease-in-out infinite}
+.aura{position:absolute;inset:-12%;z-index:-1;border-radius:50%;opacity:0;transition:opacity .6s}
+.aura.r{opacity:1;background:radial-gradient(circle,rgba(220,232,255,.55),transparent 65%);animation:pulse 1s ease-in-out infinite}
+.aura.s{opacity:1;background:radial-gradient(circle,rgba(255,205,70,.75),rgba(255,140,0,.2) 50%,transparent 70%);animation:pulse .8s ease-in-out infinite}
+.smoke{position:absolute;bottom:10%;width:70px;height:70px;border-radius:50%;background:rgba(255,200,70,.8);filter:blur(14px);animation:smoke 1.6s ease-out infinite;z-index:-1}
+@keyframes smoke{from{transform:translateY(0) scale(.6);opacity:.9}to{transform:translateY(-220px) scale(1.8);opacity:0}}
 
 /* 캡슐 */
-.capsule{position:relative;width:120px;height:120px;border:0;background:none;padding:0;transition:transform .3s}
-.capsule .half{position:absolute;left:0;width:120px;height:60px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
-.capsule .top{top:0;border-radius:60px 60px 0 0;background:var(--cap,#9fd8ff)}
-.capsule .bot{bottom:0;border-radius:0 0 60px 60px;background:#fffaf0;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)}
-.capsule .top::after{content:"";position:absolute;left:22px;top:14px;width:26px;height:14px;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-25deg)}
-.capsule.drop{animation:drop .9s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes drop{from{transform:translateY(-140px) scale(.4)}to{transform:none}}
-.capsule.shake{animation:shake .45s ease-in-out 3}
-.capsule.shake-long{animation:shake .4s ease-in-out 5}
-@keyframes shake{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
-.capsule.open .top{transform:translate(-60px,-120px) rotate(-60deg);opacity:0}
-.capsule.open .bot{transform:translate(60px,120px) rotate(50deg);opacity:0}
-.capsule.cap-n{--cap:linear-gradient(135deg,#bfe7ff,#7cc4f5)}
-.capsule.cap-r,.capsule.cap-s0{--cap:linear-gradient(135deg,#ffffff,#b9c6d8 50%,#eef3ff)}
-.capsule.cap-s{--cap:linear-gradient(135deg,#fff3b0,#ffcf4a 45%,#d89400)}
-.capsule.glow-n{filter:drop-shadow(0 0 14px #9fd8ff)}
-.capsule.glow-r{filter:drop-shadow(0 0 20px #e6ecff)}
-.capsule.glow-s{filter:drop-shadow(0 0 30px #ffcf4a) drop-shadow(0 0 8px #fff)}
+.cap{position:relative;width:min(46vw,190px);aspect-ratio:329/500;border:0;background:none;padding:0;z-index:4}
+.cap{filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.cap .t{clip-path:inset(0 0 52% 0)}.cap .b{clip-path:inset(48% 0 0 0)}
+.cap .seam{position:absolute;left:8%;right:8%;top:48%;height:6px;margin-top:-3px;border-radius:6px;background:#fff;box-shadow:0 0 18px 6px var(--glow,#fff);transform:scaleX(0);transition:transform .5s}
+.cap.crack .seam{transform:scaleX(1)}
+.cap.pop{animation:popIn .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popIn{0%{transform:translateY(-36vh) scale(.25) rotate(-40deg)}55%{transform:translateY(0) scale(1.15) rotate(8deg)}75%{transform:scale(.95,1.05)}100%{transform:none}}
+.cap.idle{animation:idle 1.1s ease-in-out infinite}
+@keyframes idle{50%{transform:rotate(-5deg) scale(1.03)}}
+.cap.shake{animation:shake .12s linear infinite}
+@keyframes shake{25%{transform:rotate(-7deg) translate(-3px,0)}75%{transform:rotate(7deg) translate(3px,0)}}
+.cap.open .t{transform:translate(-45vw,-40vh) rotate(-80deg);opacity:0}
+.cap.open .b{transform:translate(45vw,40vh) rotate(70deg);opacity:0}
+.cap.open .seam{opacity:0}
+.cap.glow-n{filter:drop-shadow(0 0 22px #8fd4ff) drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+.cap.glow-r{filter:drop-shadow(0 0 28px #e6ecff) drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+.cap.glow-s{filter:drop-shadow(0 0 40px #ffcf4a) drop-shadow(0 0 10px #fff)}
+.burst{position:absolute;width:min(80vw,340px);z-index:5;opacity:0;pointer-events:none}
+.burst.on{animation:burstImg .9s ease-out forwards}
+@keyframes burstImg{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.05)}70%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
 
-/* 선물 상자 */
-.gift{position:relative;width:170px;height:170px;border:0;background:none;padding:0}
-.gift .box{position:absolute;left:10px;bottom:0;width:150px;height:110px;border-radius:8px;background:linear-gradient(90deg,transparent 42%,var(--gold) 42% 58%,transparent 58%),linear-gradient(#e2474b,#a71f25)}
-.gift .lid{position:absolute;left:0;top:30px;width:170px;height:40px;border-radius:8px;background:linear-gradient(90deg,transparent 43%,#ffd866 43% 57%,transparent 57%),linear-gradient(#ef5b5f,#c42c32);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s;z-index:2}
-.gift .lid::before,.gift .lid::after{content:"";position:absolute;top:-34px;width:46px;height:40px;border:10px solid #ffd866;border-radius:50% 50% 0 50%}
-.gift .lid::before{left:36px;transform:rotate(20deg)}.gift .lid::after{right:36px;transform:scaleX(-1) rotate(20deg)}
-.gift.shake{animation:shake .4s ease-in-out infinite}
-.gift.open .lid{transform:translateY(-180px) rotate(-30deg);opacity:0}
-.gift.open .box{animation:pop .4s ease-out}
-@keyframes pop{50%{transform:scale(1.1,.9)}}
-.prize-card{background:#fffaf0;color:#2a2a2a;border-radius:20px;padding:18px 20px;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.prize-card .rank{font-family:"Jua",sans-serif;font-size:2.1rem;margin:0}
-.prize-card .name{font-size:1.3rem;font-weight:700;margin:4px 0}
-.prize-card .note{color:#555;margin:8px 0 0;line-height:1.5}
-.rank-1 .rank{background:linear-gradient(90deg,#ff5f6d,#ffc371,#ffe66d,#7cf29a,#6dd5ff,#b38cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.rank-2 .rank{color:#6b7c93}.rank-3 .rank{color:#c42c32}.rank-4 .rank{color:#1e7d3c}
+/* 공개 무대 */
+.reveal-wrap{position:relative;display:flex;flex-direction:column;align-items:center;z-index:6}
+.reveal-wrap[hidden]{display:none}
+.stage{position:absolute;bottom:-22%;width:min(92vw,380px);z-index:-1;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.stage.on{opacity:1;transform:none}
+.rays{position:absolute;left:50%;top:45%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-2;opacity:0;
+  background:repeating-conic-gradient(rgba(255,220,110,.5) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 15%,transparent 68%);mask:radial-gradient(circle,#000 15%,transparent 68%)}
+.rays.on{opacity:1;animation:rot 10s linear infinite}
+.rays.silver{background:repeating-conic-gradient(rgba(220,230,255,.45) 0 8deg,transparent 8deg 20deg)}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* 카드 뒤집기 */
+.card3d{width:min(56vw,230px);aspect-ratio:330/500;perspective:900px}
+.card3d .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(180deg) translateY(-50vh) scale(.6)}
+.card3d.drop .inner{animation:cardDrop 1.3s cubic-bezier(.25,1,.35,1) forwards}
+@keyframes cardDrop{0%{transform:rotateY(180deg) translateY(-50vh) scale(.6)}45%{transform:rotateY(180deg) translateY(0) scale(1)}100%{transform:rotateY(0) translateY(0) scale(1)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px}
+.back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#c42c32 0 14px,#a71f25 14px 28px);border:6px solid #ffd866;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.front img.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.front .orn{position:absolute;left:18%;right:18%;top:20%;bottom:28%}
+.front .orn img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.front .nm{position:absolute;left:12%;right:12%;bottom:12%;font-family:"Jua",sans-serif;color:#5a3a1a;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.front .sheen{position:absolute;inset:4%;border-radius:10px;pointer-events:none}
+.t-r .front .sheen{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) -200% 0/250% 100% no-repeat;animation:sweep 2.2s ease-in-out infinite}
+.t-s .front .sheen{background:linear-gradient(115deg,#ff5f6d,#ffc371,#ffe66d,#7cf29a,#6dd5ff,#b38cff,#ff5f6d) 0 0/300% 300%;mix-blend-mode:overlay;opacity:.7;animation:holo 3s linear infinite}
+.t-s .front .sheen::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) -200% 0/250% 100% no-repeat;animation:sweep 2.4s ease-in-out infinite}
+@keyframes sweep{to{background-position:200% 0}}
+@keyframes holo{to{background-position:300% 300%}}
+
+/* 선물 */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.moon{position:absolute;right:12%;top:6%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fffbe6,#ffe9a8 60%,#f3cf6b);box-shadow:0 0 60px 20px rgba(255,236,170,.35)}
+.sleigh{position:absolute;top:14%;left:100%;width:min(70vw,300px)}
+.sleigh.fly{animation:fly 2.6s linear forwards}
+@keyframes fly{to{transform:translateX(calc(-100vw - 320px)) translateY(-30px)}}
+.giftbox{position:relative;width:min(56vw,230px);border:0;background:none;padding:0;z-index:4;opacity:0}
+.giftbox img{width:100%;display:block;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))}
+.giftbox.fall{animation:fall 1.1s cubic-bezier(.5,0,.6,1.4) forwards}
+@keyframes fall{0%{opacity:1;transform:translate(10vw,-46vh) scale(.3) rotate(-40deg)}75%{transform:translate(0,0) scale(1.05,.9) rotate(4deg)}100%{opacity:1;transform:none}}
+.giftbox.idle{opacity:1;animation:idle 1.1s ease-in-out infinite}
+.giftbox.shake{opacity:1;animation:shake .1s linear infinite}
+.giftbox.boom{opacity:1;animation:boom .45s ease-in forwards}
+@keyframes boom{60%{transform:scale(1.25,.8)}100%{transform:scale(1.8);opacity:0}}
+.giftbox.g0 img{filter:drop-shadow(0 0 24px #ffffff)}.giftbox.g4 img{filter:drop-shadow(0 0 28px #7bd389)}
+.giftbox.g3 img{filter:drop-shadow(0 0 30px #ff6b6b)}.giftbox.g2 img{filter:drop-shadow(0 0 32px #e6ecff)}
+.giftbox.g1 img{filter:drop-shadow(0 0 40px #ffcf4a) drop-shadow(0 0 10px #fff)}
+.podium{position:relative;display:flex;justify-content:center;margin-bottom:40px}
+.podium .stage{bottom:-30%;left:50%;margin-left:min(-46vw,-190px)}
+.prize-img{width:min(56vw,230px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:prizeIn .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes prizeIn{from{transform:translateY(-30vh) scale(.3) rotate(-25deg)}}
+.prize-card{background:#fffaf0;color:#2a2a2a;border-radius:18px;padding:12px 18px;max-width:320px;margin-top:34px;box-shadow:0 10px 30px rgba(0,0,0,.35);position:relative;z-index:7}
+.prize-card .name{font-size:1.25rem;font-weight:700;margin:0}
+.prize-card .note{color:#555;margin:6px 0 0;line-height:1.5;font-size:.95rem}
 
 /* 이펙트 레이어 */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 .overlay{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0}
-#pillar{z-index:51}#flash{z-index:58}
 #dim{background:rgba(0,0,0,.75);transition:opacity .5s}
-#flash{background:#fff}
+#flash{background:#fff;z-index:58}
 #flash.on{animation:flash .6s ease-out}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
-#pillar{background:linear-gradient(90deg,transparent 30%,rgba(255,230,140,.55) 44%,rgba(255,255,255,.95) 50%,rgba(255,230,140,.55) 56%,transparent 70%);transform-origin:top;transform:scaleY(0)}
-#pillar.on{animation:pillar 2.4s ease-out forwards}
-#pillar.rainbow{background:linear-gradient(90deg,transparent 28%,rgba(255,120,150,.5) 38%,rgba(255,240,140,.6) 44%,#fff 50%,rgba(140,240,200,.6) 56%,rgba(150,170,255,.5) 62%,transparent 72%)}
-@keyframes pillar{0%{opacity:1;transform:scaleY(0)}25%{transform:scaleY(1)}70%{opacity:1}100%{opacity:0;transform:scaleY(1)}}
-.rays{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;
-  background:repeating-conic-gradient(rgba(255,220,110,.45) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
-.rays.on{opacity:1;animation:rot 9s linear infinite}
-.rays.silver{background:repeating-conic-gradient(rgba(220,230,255,.4) 0 8deg,transparent 8deg 20deg)}
-@keyframes rot{to{transform:rotate(360deg)}}
 .ring{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;border:6px solid #fff;pointer-events:none;animation:ring .8s ease-out forwards}
 @keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(7);opacity:0}}
 body.quake .screen{animation:quake .5s linear}
 @keyframes quake{10%,50%,90%{transform:translate(-6px,3px)}30%,70%{transform:translate(6px,-3px)}}
-.big.reveal{animation:reveal .7s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes reveal{from{transform:scale(0) rotate(-30deg)}}
-/* 레어: 빛줄기 한 번 스침 / 슈퍼레어: 무지개 홀로그램 계속 */
-.big .sheen{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--img) center/contain no-repeat;mask:var(--img) center/contain no-repeat}
-.big.t-r .sheen{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%) -200% 0/250% 100% no-repeat;animation:sweep 2.2s ease-in-out infinite}
-.big.t-s .sheen{background:linear-gradient(115deg,#ff5f6d,#ffc371,#ffe66d,#7cf29a,#6dd5ff,#b38cff,#ff5f6d) 0 0/300% 300%;mix-blend-mode:color-dodge;opacity:.55;animation:holo 3s linear infinite}
-.big.t-s .sheen::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%) -200% 0/250% 100% no-repeat;animation:sweep 2.4s ease-in-out infinite}
-@keyframes sweep{to{background-position:200% 0}}
-@keyframes holo{to{background-position:300% 300%}}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -195,7 +236,6 @@ body.quake .screen{animation:quake .5s linear}
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="dim" class="overlay" aria-hidden="true"></div>
-<div id="pillar" class="overlay" aria-hidden="true"></div>
 <div id="flash" class="overlay" aria-hidden="true"></div>
 
 <!-- 1. 입장 -->
@@ -242,34 +282,56 @@ body.quake .screen{animation:quake .5s linear}
 
 <!-- 4. 오너먼트 가챠 -->
 <main id="s-gacha" class="screen" hidden>
-  <div class="stage">
-    <p class="guide" id="gGuide" aria-live="polite">손잡이를 돌려 주세요!</p>
-    <div class="machine" id="machine">
-      <div class="dome" id="dome" aria-hidden="true"></div>
-      <div class="body"><div class="chute"></div></div>
-      <button class="knob hint-glow" id="knob" aria-label="손잡이 돌리기"></button>
+  <div class="theater">
+    <button class="skip" id="gSkip" type="button">건너뛰기 ≫</button>
+    <p class="guide" id="gGuide" aria-live="polite"></p>
+    <div class="stamp" id="gStamp" aria-hidden="true"></div>
+    <div class="layer">
+      <button class="mach" id="mach" type="button" aria-label="캡슐 뽑기">
+        <span class="aura" id="aura"></span>
+        <img src="img/g/machine.webp" alt="">
+        <span class="tapme" id="tapme">톡! 눌러서 뽑기</span>
+      </button>
     </div>
-    <button class="capsule" id="capsule" hidden aria-label="캡슐 열기"><span class="half top"></span><span class="half bot"></span></button>
-    <div class="result" id="oResult" hidden aria-live="polite">
+    <div class="layer">
+      <button class="cap" id="cap" type="button" hidden aria-label="캡슐 열기">
+        <img class="t" id="capT" alt=""><img class="b" id="capB" alt=""><span class="seam"></span>
+      </button>
+      <img class="burst" id="burst" src="img/g/burst.webp" alt="">
+    </div>
+    <div class="reveal-wrap" id="oReveal" hidden aria-live="polite">
       <div class="rays" id="oRays"></div>
-      <div class="big" id="oBig"><img id="oImg" alt=""><span class="sheen"></span></div>
-      <span class="tier-tag" id="oTier"></span>
-      <h2 id="oTitle"></h2>
+      <img class="stage" id="oStage" src="img/g/stage.webp" alt="">
+      <div class="card3d" id="oCard"><div class="inner">
+        <div class="face back">🎄</div>
+        <div class="face front"><img class="frame" id="oFrame" alt=""><div class="orn"><img id="oImg" alt=""></div><span class="sheen"></span><span class="nm" id="oName"></span></div>
+      </div></div>
     </div>
   </div>
-  <button class="btn gold next" id="toGift" hidden>🎁 선물 상자 열러 가기</button>
+  <button class="btn gold next" id="toGift" hidden>🎁 선물 받으러 가기</button>
 </main>
 
 <!-- 5. 선물 가챠 -->
 <main id="s-gift" class="screen" hidden>
-  <div class="stage">
-    <p class="guide" id="pGuide" aria-live="polite">선물 상자를 톡 눌러 열어 보세요!</p>
-    <div class="rays" id="pRays"></div>
-    <button class="gift shake" id="gift" aria-label="선물 상자 열기"><span class="lid"></span><span class="box"></span></button>
-    <div class="prize-card" id="pCard" hidden aria-live="polite"></div>
+  <div class="theater">
+    <div class="sky" aria-hidden="true"><div class="moon"></div><img class="sleigh" id="sleigh" src="img/g/sleigh.webp" alt=""></div>
+    <button class="skip" id="pSkip" type="button">건너뛰기 ≫</button>
+    <p class="guide" id="pGuide" aria-live="polite"></p>
+    <div class="stamp" id="pStamp" aria-hidden="true"></div>
+    <div class="layer">
+      <button class="giftbox" id="gift" type="button" aria-label="선물 상자 열기"><img src="img/g/gift.webp" alt=""></button>
+    </div>
+    <div class="reveal-wrap" id="pReveal" hidden aria-live="polite">
+      <div class="rays" id="pRays"></div>
+      <div class="podium"><img class="stage" id="pStage" src="img/g/stage.webp" alt=""><img class="prize-img" id="pImg" alt=""></div>
+      <div class="prize-card" id="pCard"></div>
+    </div>
   </div>
   <button class="btn next" id="toTree" hidden>🎄 트리에서 내 오너먼트 보기</button>
 </main>
+
+<div class="lines" id="lines" aria-hidden="true"></div>
+<div class="edge" id="edge" aria-hidden="true"></div>
 
 <dialog id="dlg" aria-labelledby="dlgName">
   <img id="dlgImg" alt="">
@@ -501,150 +563,195 @@ const fx = (() => {
   return { burst, rain };
 })();
 
-const wait = ms => new Promise(r => setTimeout(r, reduceMotion ? Math.min(ms, 150) : ms));
+// ───────── 연출 공통 ─────────
+let skipping = false;
+const wait = ms => new Promise(r => setTimeout(r, skipping ? 0 : reduceMotion ? Math.min(ms, 150) : ms));
 function center(el) { const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; }
-function flash() { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
-function quake() { if (reduceMotion) return; document.body.classList.remove('quake'); void document.body.offsetWidth; document.body.classList.add('quake'); }
-function pillar(rainbow) { const p = $('pillar'); p.classList.toggle('rainbow', !!rainbow); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); }
-function ring(parent, color) { const r = document.createElement('span'); r.className = 'ring'; r.style.borderColor = color; parent.append(r); setTimeout(() => r.remove(), 900); }
+function flash() { if (skipping) return; const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+function quake() { if (reduceMotion || skipping) return; document.body.classList.remove('quake'); void document.body.offsetWidth; document.body.classList.add('quake'); }
+function ring(parent, color) { if (skipping) return; const r = document.createElement('span'); r.className = 'ring'; r.style.borderColor = color; parent.append(r); setTimeout(() => r.remove(), 900); }
 function dim(on) { $('dim').style.opacity = on ? 1 : 0; }
+function lines(mode) { $('lines').className = 'lines' + (mode ? ' on' + (mode === 'gold' ? ' gold' : '') : ''); }
+function edge(mode) { $('edge').className = 'edge' + (mode ? ' ' + mode : ''); }
+async function stamp(el, text, cls, hold = 900) {
+  el.textContent = text; el.className = 'stamp ' + cls;
+  void el.offsetWidth; el.classList.add('on');
+  if (hold > 0) { await wait(hold); el.classList.add('out'); await wait(300); el.className = 'stamp'; }
+}
+function resetFx() { dim(false); lines(null); edge(null); }
 const GOLD = ['#ffcf4a', '#fff1a8', '#ffb300', '#ffffff', '#ffe07a'];
 const SILVER = ['#ffffff', '#dfe8f2', '#b9c6d8', '#cfe0ff'];
 const XMAS = ['#d6383d', '#1e7d3c', '#ffcf4a', '#ffffff'];
 const RAINBOW = ['#ff5f6d', '#ffc371', '#ffe66d', '#7cf29a', '#6dd5ff', '#b38cff', '#ffffff'];
+const TIER_STAMP = { n: ['NORMAL', 'n'], r: ['RARE!', 'r'], s: ['SUPER RARE!!', 'rainbow'] };
 
 // ───────── 4. 오너먼트 가챠 ─────────
 function startGacha() {
+  skipping = false; resetFx();
   show('s-gacha');
-  const dome = $('dome'); dome.replaceChildren();
-  const cols = ['#ff6b6b', '#ffd166', '#7bd389', '#6dd5ff', '#ffffff', '#c3a6ff', '#ff9fd1', '#ffcf4a'];
-  for (let i = 0; i < 14; i++) {
-    const b = document.createElement('span'); b.className = 'ball';
-    b.style.background = `linear-gradient(${cols[i % cols.length]} 50%, #fffaf0 50%)`;
-    b.style.left = (8 + (i % 5) * 38 + (i > 9 ? 18 : 0)) + 'px'; b.style.top = (150 - Math.floor(i / 5) * 40 - (i % 2) * 6) + 'px';
-    b.style.animationDelay = (i * .05) + 's';
-    dome.append(b);
-  }
-  $('machine').hidden = false; $('machine').classList.remove('spin');
-  $('knob').className = 'knob hint-glow'; $('knob').disabled = false;
-  $('capsule').hidden = true; $('capsule').className = 'capsule';
-  $('oResult').hidden = true; $('toGift').hidden = true; $('oRays').className = 'rays';
-  $('gGuide').textContent = '손잡이를 돌려 주세요!';
+  const m = $('mach'); m.className = 'mach'; m.disabled = false; m.hidden = false;
+  $('aura').className = 'aura'; $('aura').replaceChildren(); $('tapme').hidden = false;
+  $('cap').hidden = true; $('cap').className = 'cap';
+  $('oReveal').hidden = true; $('oCard').className = 'card3d'; $('oStage').classList.remove('on'); $('oRays').className = 'rays';
+  $('toGift').hidden = true; $('gSkip').hidden = false; $('gStamp').className = 'stamp';
+  $('gGuide').textContent = '기계를 톡! 눌러 보세요';
 }
+function setCapsule(t) { ['capT', 'capB'].forEach(id => $(id).src = 'img/g/cap_' + t + '.webp'); }
 
-$('knob').onclick = async () => {
-  const t = state.mine.t, cap = $('capsule');
-  $('knob').disabled = true;
-  $('knob').className = 'knob turn';
-  $('machine').classList.add('spin');
+$('mach').onclick = async () => {
+  const t = state.mine.t, m = $('mach'), aura = $('aura');
+  m.disabled = true; $('tapme').hidden = true;
   $('gGuide').textContent = '드르륵… 드르륵…';
-  await wait(1300);
-  $('machine').hidden = true;
-  cap.hidden = false;
-  cap.className = 'capsule drop ' + (t === 's' ? 'cap-s0' : 'cap-' + t);
-  $('gGuide').textContent = '캡슐이 나왔어요! 눌러서 열어 보세요';
+  m.classList.add('go');
+  await wait(450);
+  if (t === 'r') { aura.className = 'aura r'; edge('silver'); }
+  if (t === 's') { // 금색 연기 = 좋은 게 나온다는 신호
+    aura.className = 'aura s'; edge('gold'); dim(true);
+    for (let i = 0; i < 5; i++) { const s = document.createElement('span'); s.className = 'smoke'; s.style.left = (10 + i * 18) + '%'; s.style.animationDelay = (i * .25) + 's'; aura.append(s); }
+    $('gGuide').textContent = '어…? 금색 연기가?!';
+  }
+  await wait(t === 's' ? 1500 : t === 'r' ? 900 : 600);
+  m.classList.remove('go'); m.classList.add('away');
+  await wait(350);
+  m.hidden = true;
+  const cap = $('cap');
+  setCapsule(t === 's' ? 'r' : t);
+  cap.hidden = false; cap.className = 'cap pop glow-' + (t === 'n' ? 'n' : 'r');
+  cap.style.setProperty('--glow', t === 'n' ? '#8fd4ff' : '#e6ecff');
+  $('gGuide').textContent = '캡슐이 나왔다!';
+  await wait(950);
+  if (t === 's') { // 더블 찬스: 은색 → 금색
+    await stamp($('gStamp'), '더블 찬스!', 'rainbow', 800);
+    cap.className = 'cap shake glow-r';
+    await wait(900);
+    flash(); quake(); lines('gold');
+    setCapsule('s'); cap.className = 'cap glow-s'; cap.style.setProperty('--glow', '#ffcf4a');
+    fx.burst({ ...center(cap), n: 70, colors: GOLD, speed: 7, shapes: ['star', 'dot'], size: 6 });
+    stamp($('gStamp'), '황금 캡슐!!', 'gold', 1100);
+    await wait(1300); lines(null);
+  }
+  if (skipping) return;
+  cap.classList.add('idle');
+  $('gGuide').textContent = '캡슐을 톡! 눌러서 열어요';
   cap.focus();
 };
 
-$('capsule').onclick = async () => {
-  const t = state.mine.t, cap = $('capsule'), stage = cap.parentElement;
+$('cap').onclick = () => openCapsule();
+async function openCapsule() {
+  const t = state.mine.t, cap = $('cap'), stage = $('s-gacha').querySelector('.theater');
   if (cap.dataset.busy) return; cap.dataset.busy = '1';
-  $('gGuide').textContent = '두근두근…';
-  cap.classList.remove('drop');
-  cap.classList.add(t === 'n' ? 'glow-n' : 'glow-r', 'shake');
-  await wait(1350);
-  cap.classList.remove('shake');
-  if (t === 's') { // 승격 연출: 은색 캡슐이 반 박자 머물다 금색으로
-    dim(true);
-    $('gGuide').textContent = '…어? 뭔가 이상한데?!';
-    await wait(900);
-    flash(); quake();
-    cap.classList.replace('cap-s0', 'cap-s'); cap.classList.replace('glow-r', 'glow-s');
-    fx.burst({ ...center(cap), n: 60, colors: GOLD, speed: 5, shapes: ['star', 'dot'], size: 6 });
-    $('gGuide').textContent = '✨ 황금 캡슐!! ✨';
-    cap.classList.add('shake-long');
-    await wait(2000);
-    cap.classList.remove('shake-long');
-    pillar(false);
-    await wait(500);
-  }
-  const c = center(cap);
-  cap.classList.add('open');
-  flash();
-  if (t === 'n') fx.burst({ ...c, n: 40, colors: ['#ffffff', '#dff2ff', '#9fd8ff'], speed: 6, size: 6 });
-  if (t === 'r') { ring(stage, '#e6ecff'); fx.burst({ ...c, n: 90, colors: SILVER, speed: 8, shapes: ['star', 'dot'], size: 6 }); }
-  if (t === 's') { quake(); ring(stage, '#ffcf4a'); fx.burst({ ...c, n: 180, colors: GOLD, speed: 11, shapes: ['star', 'rect', 'dot'], size: 7, life: 120 }); fx.rain(GOLD, 160); }
-  await wait(350);
-  cap.hidden = true; delete cap.dataset.busy;
-  const big = $('oBig');
-  $('oImg').src = imgSrc(state.mine.o);
-  big.style.setProperty('--img', `url(${imgSrc(state.mine.o)})`);
-  big.className = 'big reveal t-' + t;
-  $('oTier').className = 'tier-tag ' + t; $('oTier').textContent = TIER_NAME[t];
-  $('oTitle').textContent = { n: '귀여운 오너먼트 획득!', r: '반짝반짝 레어 오너먼트!', s: '전설의 슈퍼레어 오너먼트!!' }[t];
-  $('oRays').className = 'rays' + (t === 's' ? ' on' : t === 'r' ? ' on silver' : '');
-  $('oResult').hidden = false;
   $('gGuide').textContent = '';
-  await wait(t === 's' ? 1200 : 600);
-  dim(false);
+  cap.className = 'cap shake glow-' + (t === 'n' ? 'n' : t);
+  await wait(500);
+  cap.classList.add('crack'); // 틈으로 빛이 샘
+  await wait(t === 'n' ? 450 : 900);
+  const c = center(cap);
+  flash();
+  cap.classList.remove('shake'); cap.classList.add('open');
+  if (t === 'n') fx.burst({ ...c, n: 45, colors: ['#ffffff', '#dff2ff', '#9fd8ff'], speed: 7, size: 6 });
+  if (t === 'r') { ring(stage, '#e6ecff'); lines('white'); fx.burst({ ...c, n: 110, colors: SILVER, speed: 10, shapes: ['star', 'dot'], size: 7 }); }
+  if (t === 's') { $('burst').classList.remove('on'); void $('burst').offsetWidth; $('burst').classList.add('on'); quake(); ring(stage, '#ffcf4a'); lines('gold');
+    fx.burst({ ...c, n: 200, colors: GOLD, speed: 13, shapes: ['star', 'rect', 'dot'], size: 8, life: 120 }); }
+  await wait(600);
+  cap.hidden = true; delete cap.dataset.busy;
+  showOrnamentResult();
+}
+async function showOrnamentResult() {
+  const t = state.mine.t;
+  $('mach').hidden = true; $('cap').hidden = true;
+  $('oFrame').src = 'img/g/frame_' + t + '.webp';
+  $('oImg').src = imgSrc(state.mine.o);
+  $('oName').textContent = state.mine.n;
+  $('oReveal').hidden = false; $('oReveal').className = 'reveal-wrap t-' + t;
+  $('oStage').classList.add('on');
+  $('oCard').className = 'card3d'; void $('oCard').offsetWidth; $('oCard').classList.add('drop');
+  if (t !== 'n') $('oRays').className = 'rays on' + (t === 'r' ? ' silver' : '');
+  if (t === 's') { edge('rainbow'); fx.rain(GOLD, 140); }
+  await wait(1250);
+  lines(null); dim(false);
+  if (t !== 's') edge(null);
+  const [txt, cls] = TIER_STAMP[t];
+  $('gStamp').style.top = '2%';
+  stamp($('gStamp'), txt, cls, 0);
+  $('gGuide').textContent = { n: '귀여운 오너먼트 획득!', r: '반짝반짝 레어 오너먼트!', s: '전설의 슈퍼레어!!' }[t];
+  $('gSkip').hidden = true;
+  await wait(500);
   $('toGift').hidden = false;
-};
+}
+$('gSkip').onclick = async () => { skipping = true; $('cap').hidden = true; $('mach').hidden = true; resetFx(); await showOrnamentResult(); };
 
 // ───────── 5. 선물 가챠 ─────────
-$('toGift').onclick = () => {
+$('toGift').onclick = async () => {
+  skipping = false; resetFx(); $('gStamp').className = 'stamp'; $('gStamp').style.top = '';
   show('s-gift');
-  $('gift').className = 'gift shake'; $('gift').hidden = false; $('gift').disabled = false;
-  $('pCard').hidden = true; $('toTree').hidden = true; $('pRays').className = 'rays';
-  $('pGuide').textContent = '선물 상자를 톡 눌러 열어 보세요!';
+  const g = $('gift');
+  g.className = 'giftbox'; g.disabled = true; g.hidden = false;
+  $('pReveal').hidden = true; $('pStage').classList.remove('on'); $('pRays').className = 'rays';
+  $('toTree').hidden = true; $('pSkip').hidden = false; $('pStamp').className = 'stamp'; $('pStamp').style.top = '';
+  $('pGuide').textContent = '어? 저기 산타 할아버지가…!';
+  const sl = $('sleigh'); sl.classList.remove('fly'); void sl.offsetWidth; sl.classList.add('fly');
+  await wait(1100);
+  g.classList.add('fall');
+  await wait(1150);
+  if (skipping) return;
+  g.className = 'giftbox idle'; g.disabled = false;
+  $('pGuide').textContent = '선물이 떨어졌다! 톡 눌러서 열어요';
+  g.focus();
 };
 
 $('gift').onclick = async () => {
-  const g = $('gift'), rank = state.rank, stage = g.parentElement;
-  g.disabled = true;
-  $('pGuide').textContent = '두근두근…';
-  await wait(1200);
-  if (rank === 1 || rank === 2) { // 큰 선물은 한 번 더 뜸 들이기
-    dim(true); $('pGuide').textContent = '상자가 빛나기 시작했어요…!';
-    g.style.filter = 'drop-shadow(0 0 24px #dfe8f2)';
-    await wait(1100);
-    if (rank === 1) { flash(); quake(); g.style.filter = 'drop-shadow(0 0 34px #ffcf4a)'; $('pGuide').textContent = '금빛…?! 아니, 무지개빛!!'; await wait(1300); }
-    pillar(rank === 1);
-    await wait(600);
+  const g = $('gift'), rank = state.rank, stage = $('s-gift').querySelector('.theater');
+  g.disabled = true; $('pGuide').textContent = '두근두근…';
+  g.className = 'giftbox shake g0';
+  await wait(900);
+  if (rank) g.className = 'giftbox shake g' + (rank === 1 ? 2 : rank);
+  if (rank === 4 || rank === 3) await wait(700);
+  if (rank === 2 || rank === 1) {
+    dim(true); edge('silver'); await wait(900);
+    if (rank === 1) {
+      await stamp($('pStamp'), '더블 찬스!', 'rainbow', 800);
+      flash(); quake(); lines('gold'); edge('gold'); g.className = 'giftbox shake g1';
+      await wait(1100);
+    }
   }
-  g.classList.remove('shake'); g.classList.add('open');
   const c = center(g);
   flash();
-  if (rank === 0) fx.burst({ ...c, n: 50, colors: ['#ffffff', '#dff2ff'], speed: 6, size: 7 });
-  if (rank === 4) { ring(stage, '#7bd389'); fx.burst({ ...c, n: 90, colors: ['#1e7d3c', '#7bd389', '#ffffff', '#ffcf4a'], speed: 9, shapes: ['rect', 'dot'], size: 7 }); }
-  if (rank === 3) { ring(stage, '#ff6b6b'); fx.burst({ ...c, n: 110, colors: XMAS, speed: 10, shapes: ['rect', 'star', 'dot'], size: 7 }); }
-  if (rank === 2) { ring(stage, '#ffffff'); fx.burst({ ...c, n: 150, colors: SILVER, speed: 11, shapes: ['star', 'rect'], size: 7 }); fx.rain(SILVER, 120); }
-  if (rank === 1) { quake(); ring(stage, '#ffcf4a'); fx.burst({ ...c, n: 220, colors: RAINBOW, speed: 13, shapes: ['star', 'rect', 'dot'], size: 8, life: 130 }); fx.rain(RAINBOW, 220);
-    setTimeout(() => fx.burst({ x: innerWidth * .2, y: innerHeight * .35, n: 80, colors: RAINBOW, speed: 9, shapes: ['star', 'rect'] }), 600);
-    setTimeout(() => fx.burst({ x: innerWidth * .8, y: innerHeight * .3, n: 80, colors: RAINBOW, speed: 9, shapes: ['star', 'rect'] }), 1000); }
+  g.className = 'giftbox boom';
+  if (rank === 0) fx.burst({ ...c, n: 50, colors: ['#ffffff', '#dff2ff'], speed: 7, size: 7 });
+  if (rank === 4) { ring(stage, '#7bd389'); fx.burst({ ...c, n: 100, colors: ['#1e7d3c', '#7bd389', '#ffffff', '#ffcf4a'], speed: 10, shapes: ['rect', 'dot'], size: 7 }); }
+  if (rank === 3) { ring(stage, '#ff6b6b'); fx.burst({ ...c, n: 120, colors: XMAS, speed: 11, shapes: ['rect', 'star', 'dot'], size: 7 }); }
+  if (rank === 2) { ring(stage, '#ffffff'); lines('white'); fx.burst({ ...c, n: 160, colors: SILVER, speed: 12, shapes: ['star', 'rect'], size: 7 }); fx.rain(SILVER, 120); }
+  if (rank === 1) { quake(); ring(stage, '#ffcf4a'); fx.burst({ ...c, n: 230, colors: RAINBOW, speed: 14, shapes: ['star', 'rect', 'dot'], size: 8, life: 130 }); fx.rain(RAINBOW, 220); }
   await wait(450);
-  g.hidden = true; g.style.filter = '';
-  const card = $('pCard');
-  card.className = 'prize-card' + (rank ? ' rank-' + rank : '');
-  card.replaceChildren();
-  const h = document.createElement('p'); h.className = 'rank';
+  showPrizeResult();
+};
+async function showPrizeResult() {
+  const rank = state.rank;
+  $('gift').hidden = true;
+  $('pReveal').hidden = false; $('pStage').classList.add('on');
+  const img = $('pImg');
+  img.src = rank ? 'img/g/p' + rank + '.webp' : imgSrc(state.mine.o);
+  img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+  $('pRays').className = 'rays' + (rank === 1 ? ' on' : rank === 2 ? ' on silver' : '');
+  if (rank === 1) edge('rainbow');
+  const card = $('pCard'); card.replaceChildren();
   const nm = document.createElement('p'); nm.className = 'name';
   const note = document.createElement('p'); note.className = 'note';
-  if (rank) {
-    h.textContent = '🎉 ' + rank + '등 당첨!'; nm.textContent = state.prize;
-    note.textContent = '축하해요! 선생님이 카톡으로 선물을 보내 줄게요.';
-  } else {
-    h.textContent = '메리 크리스마스! 🎄'; nm.textContent = '이번엔 아쉽게도 꽝!';
-    note.textContent = '그래도 너의 오너먼트가 트리에서 반짝이고 있어요. 따뜻한 겨울 보내요!';
-  }
-  card.append(h, nm, note);
-  card.hidden = false;
-  $('pRays').className = 'rays' + (rank === 1 ? ' on' : rank === 2 ? ' on silver' : '');
+  if (rank) { nm.textContent = state.prize; note.textContent = '축하해요! 선생님이 카톡으로 선물을 보내 줄게요.'; }
+  else { nm.textContent = '이번엔 아쉽게도 꽝!'; note.textContent = '그래도 너의 오너먼트가 트리에서 반짝이고 있어요. 따뜻한 겨울 보내요!'; }
+  card.append(nm, note);
+  await wait(700);
+  lines(null); dim(false);
+  if (rank !== 1) edge(null);
+  $('pStamp').style.top = '6%';
+  stamp($('pStamp'), rank ? rank + '등 당첨!!' : '메리 크리스마스!', ['white', 'rainbow', 'r', 'red', 'green'][rank] , 0);
   $('pGuide').textContent = '';
-  await wait(rank ? 1200 : 500);
-  dim(false);
+  $('pSkip').hidden = true;
+  await wait(500);
   $('toTree').hidden = false;
-};
-$('toTree').onclick = () => openTree();
+}
+$('pSkip').onclick = async () => { skipping = true; $('sleigh').classList.remove('fly'); resetFx(); await showPrizeResult(); };
+$('toTree').onclick = () => { resetFx(); $('pStamp').className = 'stamp'; openTree(); };
 
 // 새로고침해도 다시 입장하지 않게
 (async () => {
