@@ -291,7 +291,7 @@ body.quake .screen{animation:quake .5s linear}
     <div class="hint" id="nickHint"><span>2~8자, 트리에 보여요</span><span id="nickCnt">0/8</span></div>
     <label for="msg">크리스마스 메시지</label>
     <textarea id="msg" maxlength="150" aria-describedby="msgHint" placeholder="친구들, 선생님께 전하고 싶은 말을 적어 주세요."></textarea>
-    <div class="hint" id="msgHint"><span>10자 이상 쓰면 등록할 수 있어요</span><span id="msgCnt">0/150</span></div>
+    <div class="hint" id="msgHint"><span>5자 이상 쓰면 등록할 수 있어요</span><span id="msgCnt">0/150</span></div>
     <div id="writeErr" class="err" role="alert"></div>
   </form>
   <button class="btn gold" id="submitBtn" type="submit" form="writeForm" disabled>등록하고 뽑으러 가기 🎰</button>
@@ -368,7 +368,7 @@ body.quake .screen{animation:quake .5s linear}
     <div class="hint"><span>2~8자</span><span id="eNickCnt"></span></div>
     <label for="eMsg">크리스마스 메시지</label>
     <textarea id="eMsg" maxlength="150" aria-describedby="eMsgCnt"></textarea>
-    <div class="hint"><span>10자 이상</span><span id="eMsgCnt"></span></div>
+    <div class="hint"><span>5자 이상</span><span id="eMsgCnt"></span></div>
     <div id="editErr" class="err" role="alert" style="color:#c42c32"></div>
     <button class="btn gold" id="editSave" type="submit">저장하기</button>
     <button class="btn ghost" id="editCancel" type="button" style="margin-top:8px;color:#555;background:#eee">취소</button>
@@ -544,8 +544,8 @@ function openMsg(it, withPrize) {
 function validateEdit() {
   const n = $('eNick').value.trim().length, m = $('eMsg').value.trim().length;
   $('eNickCnt').textContent = n + '/8'; $('eMsgCnt').textContent = m + '/150';
-  $('eNickCnt').className = n >= 2 ? 'ok' : ''; $('eMsgCnt').className = m >= 10 ? 'ok' : '';
-  $('editSave').disabled = !(n >= 2 && n <= 8 && m >= 10 && m <= 150);
+  $('eNickCnt').className = n >= 2 ? 'ok' : ''; $('eMsgCnt').className = m >= 5 ? 'ok' : '';
+  $('editSave').disabled = !(n >= 2 && n <= 8 && m >= 5 && m <= 150);
 }
 ['eNick', 'eMsg'].forEach(id => $(id).addEventListener('input', () => { $('editErr').textContent = ''; $(id).removeAttribute('aria-invalid'); validateEdit(); }));
 $('editOpen').onclick = () => {
@@ -575,8 +575,8 @@ $('editForm').addEventListener('submit', async e => {
 function validateWrite() {
   const n = $('nick').value.trim().length, m = $('msg').value.trim().length;
   $('nickCnt').textContent = n + '/8'; $('msgCnt').textContent = m + '/150';
-  $('nickCnt').className = n >= 2 ? 'ok' : ''; $('msgCnt').className = m >= 10 ? 'ok' : '';
-  $('submitBtn').disabled = !(n >= 2 && n <= 8 && m >= 10 && m <= 150);
+  $('nickCnt').className = n >= 2 ? 'ok' : ''; $('msgCnt').className = m >= 5 ? 'ok' : '';
+  $('submitBtn').disabled = !(n >= 2 && n <= 8 && m >= 5 && m <= 150);
 }
 ['nick', 'msg'].forEach(id => $(id).addEventListener('input', () => { $('writeErr').textContent = ''; $(id).removeAttribute('aria-invalid'); validateWrite(); }));
 $('backTree').onclick = () => openTree();
