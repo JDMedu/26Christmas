@@ -57,10 +57,12 @@ button{font:inherit;cursor:pointer}
 .tbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tbar h2{margin:0;font-size:1.5rem}
 .tbar .count{color:var(--muted);font-size:.95rem}
-.tree{position:relative;width:100%;aspect-ratio:900/1132;margin:8px 0 6px;background:url(img/tree.webp) center/100% 100% no-repeat;border-radius:18px;overflow:hidden}
-.slot{position:absolute;width:15%;transform:translate(-50%,-50%);border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;animation:sway 3.2s ease-in-out infinite;transform-origin:50% 0}
+.tree{position:relative;width:100%;flex:1 0 auto;aspect-ratio:900/1132;max-height:calc((min(100vw,480px) - 32px)*1.509);margin:8px 0 6px;border-radius:18px;overflow:hidden;background:#123524;container-type:size}
+/* 남는 세로 공간만큼 트리 그림을 키움(최대 1.2배). 양옆 눈밭은 잘림 */
+.tstage{position:absolute;top:0;left:50%;height:100cqh;width:calc(100cqh * 900 / 1132);transform:translateX(-50%);background:url(img/tree.webp) center/100% 100% no-repeat}
+.slot{position:absolute;width:13%;transform:translate(-50%,-50%);border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;animation:sway 3.2s ease-in-out infinite;transform-origin:50% 0}
 .slot img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
-.slot .nm{color:#fff;position:relative;z-index:1;margin-top:-4px;max-width:150%;font-size:.68rem;line-height:1.2;padding:1px 6px;border-radius:9px;background:rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .nm{color:#fff;position:relative;z-index:1;margin-top:-4px;max-width:190%;font-size:.74rem;line-height:1.25;padding:1px 7px;border-radius:9px;background:rgba(0,0,0,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot.t-r img{filter:drop-shadow(0 0 5px #cfe0ff) drop-shadow(0 3px 3px rgba(0,0,0,.4))}
 .slot.t-s img{filter:drop-shadow(0 0 7px #ffd65a) drop-shadow(0 0 2px #fff)}
 /* 트리 오너먼트 이펙트: 레어 = 빛줄기가 가끔 스침, 슈퍼레어 = 무지개 홀로그램 + 작은 별 */
@@ -273,7 +275,7 @@ body.quake .screen{animation:quake .5s linear}
 <!-- 2. 트리 -->
 <main id="s-tree" class="screen" hidden>
   <div class="tbar"><h2>🎄 우리들의 동민트리</h2><span class="count" id="count"></span></div>
-  <div class="tree" id="tree" role="list" aria-label="트리에 달린 오너먼트"></div>
+  <div class="tree"><div class="tstage" id="tree" role="list" aria-label="트리에 달린 오너먼트"></div></div>
   <div class="pager"><button id="prev" aria-label="이전 페이지">‹</button><span id="pageNo" aria-live="polite"></span><button id="next" aria-label="다음 페이지">›</button></div>
   <div class="tree-actions">
     <button class="btn gold" id="goWrite" hidden>✨ 트리 꾸미고 선물 뽑기</button>
@@ -379,12 +381,13 @@ body.quake .screen{animation:quake .5s linear}
 // ▼ Apps Script 웹앱 주소를 여기에 넣습니다. 비워 두면 미리보기(가짜 데이터) 모드로 동작합니다.
 const API_URL = 'https://script.google.com/macros/s/AKfycbye8-Em8iBqf1yJ6HA_comedb9hJ7kziD75KxmJRTafOJ62gy9D2s_9w7xPbxvlL9FD/exec';
 
-const PER_PAGE = 20;
-// 트리 그림 안의 오너먼트 자리 (가로%, 세로%) — 위에서부터 1·2·3·4·5·5개
-const SLOTS = [[50,30],[41,39],[59,39],[35,48],[50,48.5],[65,48],[31,58],[44,58.5],[57,58.5],[70,58],
-  [26,69],[38,69.5],[50,69],[62,69.5],[74,69],[24,81],[37,82],[50,81.5],[63,82],[76,81]];
+const PER_PAGE = 15;
+// 트리 그림 안의 오너먼트 자리 (가로%, 세로%) — 위에서부터 1·2·3·4·5개
+// 옆 자리끼리 높이를 엇갈려 닉네임이 서로 겹치지 않게 함
+const SLOTS = [[50,31],[42,43],[58,43],[35,53.5],[50,57.5],[65,53.5],[29,65],[43,69.5],[57,65],[71,69.5],
+  [24,78],[37,83],[50,78],[63,83],[76,78]];
 // 빈자리가 있을 때도 트리 전체에 고르게 퍼지도록 채우는 순서
-const FILL = [12,4,17,1,8,15,19,6,10,2,13,16,0,11,18,3,7,14,9,5];
+const FILL = [12,4,7,8,10,14,1,2,0,11,13,3,5,6,9];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = id => document.getElementById(id);
@@ -502,7 +505,7 @@ function renderTree() {
     b.className = 'slot t-' + it.t + (mine ? ' mine' : '');
     b.setAttribute('role', 'listitem');
     const sl = SLOTS[FILL[k]];
-    b.style.left = sl[0] + '%'; b.style.top = sl[1] + '%'; b.style.zIndex = mine ? 200 : Math.round(sl[1]);
+    b.style.left = sl[0] + '%'; b.style.top = sl[1] + '%'; b.style.zIndex = mine ? 200 : 100 - Math.round(sl[1]);
     b.style.animationDelay = (-(k * 0.37) % 3.2) + 's';
     b.setAttribute('aria-label', it.n + '의 메시지 열기' + (mine ? ' (내 오너먼트)' : ''));
     const img = new Image(); img.src = imgSrc(it.o); img.alt = ''; img.loading = 'lazy';
